@@ -102,6 +102,7 @@ class Job {
   permissions: Permissions?
   environment: Environment?
   defaults: Defaults?
+  `timeout-minutes`: Int?
 }
 
 jobs: Mapping<String, Job>

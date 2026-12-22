@@ -11,6 +11,13 @@ function setupJava(distribution: String?, javaVersion: String?, cache: String?):
   }
 }
 
+/// Caches sbt or Maven dependencies across dependency updates, with Google's Maven Central mirror first
+/// (https://github.com/jamesward/better-cache-action). Use it instead of setup-java's `cache` for sbt and Maven.
+function betterCache(workingDirectory: String?): GitHubAction.Step = new {
+  uses = "jamesward/better-cache-action@v1"
+  with = if (workingDirectory != null) new Mapping { ["working-directory"] = workingDirectory } else null
+}
+
 function gradleSteps(taskString: String(!isEmpty), workingDirectory: String?): Listing<GitHubAction.Step> = new {
   GitHubAction.stepCheckout
 
@@ -33,7 +40,9 @@ function gradleTestSteps(taskString: String(!isEmpty)?, workingDirectory: String
 function mavenTestSteps(taskString: String(!isEmpty)?, workingDirectory: String?, distribution: String?, javaVersion: String?): Listing<GitHubAction.Step> = new {
   GitHubAction.stepCheckout
 
-  setupJava(distribution, javaVersion, "maven")
+  setupJava(distribution, javaVersion, null)
+
+  betterCache(workingDirectory)
 
   new {
     run = "./mvnw \(taskString ?? "test")"
