@@ -1,5 +1,6 @@
 {
   "enabledMcpjsonServers": [
-    "javadocs"
+    "javadocs",
+    "skills"
   ]
 }
