@@ -50,7 +50,7 @@ repositories {
 }
 
 dependencies {
-    skill("com.jamesward:skills:0.0.33")
+    skill("com.jamesward:skills:0.0.34")
 }
 
 skillsjars {
