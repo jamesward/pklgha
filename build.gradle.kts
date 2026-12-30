@@ -1,6 +1,6 @@
 plugins {
-    id("com.skillsjars.gradle-plugin") version "0.2.0"
-    id("org.pkl-lang") version "0.33.1"
+    id("com.skillsjars.gradle-plugin") version "0.2.1"
+    id("org.pkl-lang") version "0.33.2"
 //  id("com.jamesward.github-api-gradle-plugin") version "0.0.2"
 }
 
@@ -50,7 +50,7 @@ repositories {
 }
 
 dependencies {
-    skill("com.jamesward:skills:0.0.34")
+    skill("com.jamesward:skills:0.0.35")
 }
 
 skillsjars {
